@@ -4,6 +4,19 @@
 
 系统结合 Neo4j 医学图谱、Milvus 症状向量索引和 Redis 会话存储。问诊结果仅供分诊参考，不能代替医生面诊。
 
+## 工作台截图
+
+截图来自本地运行的 Gradio 工作台，使用合成数据，不连接真实模型或患者资料。
+
+<table>
+  <tr>
+    <td colspan="2" align="center"><img src="docs/images/01-inquiry-workbench.png" alt="智慧问诊工作台" width="75%"><br><strong>智慧问诊</strong></td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><img src="docs/images/02-knowledge-retrieval.png" alt="知识检索与通道状态" width="100%"><br><strong>知识检索</strong></td>
+    <td width="50%" align="center"><img src="docs/images/03-operations-dashboard.png" alt="运营统计表格与图表" width="100%"><br><strong>运营统计</strong></td>
+  </tr>
+</table>
 
 ## 本地演示
 
