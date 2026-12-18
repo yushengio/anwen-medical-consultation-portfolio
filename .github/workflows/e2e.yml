@@ -1,0 +1,27 @@
+name: Offline Scenario E2E
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  scenario-e2e:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+      - name: 设置 Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: 安装开发依赖
+        run: python -m pip install -e ".[dev]"
+      - name: 运行 26 类离线场景端到端回归
+        run: >-
+          python scripts/run_scenario_evaluation.py
+          --output "${{ runner.temp }}/scenarios-${{ github.run_id }}-${{ github.run_attempt }}.json"

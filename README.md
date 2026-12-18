@@ -62,6 +62,8 @@ Graph RAG 使用 NL2Cypher：模型结构化生成 `{cypher, params}`，提示�
 
 26 类业务场景离线回归 26/26 通过（其中 10 类为常见症状问诊，使用替身依赖，只验证流程，不代表医学效果）。
 
+GitHub Actions 的 **Offline Scenario E2E** 会在推送、Pull Request 和手动触发时重跑这 26 类场景。该工作流使用替身依赖，属于离线流程端到端回归；真实模型和中间件集成测试需单独配置环境。
+
 ~~~bash
 ruff check src scripts test demos
 pytest -m "not integration"
