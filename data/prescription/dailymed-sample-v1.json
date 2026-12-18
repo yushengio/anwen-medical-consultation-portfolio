@@ -1,0 +1,129 @@
+{
+  "version": "dailymed-facts-2026-11-30-v1",
+  "usage": "公开标签事实的工程样例，仅适用所列具体美国规格；未经药师或专家审核，不替代本地获批说明书，不用于自动开方。",
+  "drugs": [
+    {
+      "name": "TYLENOL EXTRA STRENGTH 500mg",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=103d109d-f520-409c-8da2-eb6b0fbec891",
+      "aliases": [],
+      "category": null,
+      "ingredients": [
+        "acetaminophen"
+      ],
+      "dosages": [
+        {
+          "unit": "mg",
+          "frequency": "每6小时按需",
+          "route": "口服",
+          "minimum": 1000,
+          "maximum": 1000,
+          "maximum_daily": 3000,
+          "minimum_age": 12,
+          "maximum_duration_days": 3,
+          "required_conditions": {
+            "hepatic_status": "normal",
+            "pregnant": false,
+            "breastfeeding": false
+          }
+        }
+      ],
+      "provenance": {
+        "publisher": "NLM DailyMed label",
+        "label_updated": "2026-07-22",
+        "retrieved_at": "2026-11-30",
+        "specification": "TYLENOL EXTRA STRENGTH 500mg",
+        "population": "12岁及以上，所列条件限制的工程样例，未穷尽所有禁忌",
+        "verification": "原始标签事实核对，未经专家审核",
+        "maintenance": "维护者须逐标签核对版本、成分、规格、警告与Directions；冲突不得覆盖",
+        "sections": "Active ingredient; Warnings; Directions; Route of Administration"
+      }
+    },
+    {
+      "name": "IBUPROFEN 200mg NDC87441-043",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=551535ce-eab0-bb13-e063-6294a90a2070",
+      "aliases": [],
+      "category": "NSAID",
+      "ingredients": [
+        "ibuprofen"
+      ],
+      "dosages": [
+        {
+          "unit": "mg",
+          "frequency": "每4至6小时按需",
+          "route": "口服",
+          "minimum": 200,
+          "maximum": 400,
+          "maximum_daily": 1200,
+          "minimum_age": 12,
+          "maximum_duration_days": 3,
+          "required_conditions": {
+            "hepatic_status": "normal",
+            "pregnant": false,
+            "breastfeeding": false,
+            "renal_status": "normal"
+          },
+          "maximum_age": 59
+        }
+      ],
+      "provenance": {
+        "publisher": "NLM DailyMed label",
+        "label_updated": "2026-06-25",
+        "retrieved_at": "2026-11-30",
+        "specification": "IBUPROFEN 200mg NDC87441-043",
+        "population": "12岁及以上，所列条件限制的工程样例，未穷尽所有禁忌",
+        "verification": "原始标签事实核对，未经专家审核",
+        "maintenance": "维护者须逐标签核对版本、成分、规格、警告与Directions；冲突不得覆盖",
+        "sections": "Active ingredient; Warnings; Directions; Route of Administration"
+      }
+    },
+    {
+      "name": "ALEVE naproxen sodium 220mg",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c95dceed-4968-486f-aecf-2942eda41a95",
+      "aliases": [],
+      "category": "NSAID",
+      "ingredients": [
+        "naproxen sodium"
+      ],
+      "dosages": [
+        {
+          "unit": "mg",
+          "frequency": "每8至12小时按需",
+          "route": "口服",
+          "minimum": 220,
+          "maximum": 220,
+          "maximum_daily": 660,
+          "minimum_age": 12,
+          "maximum_duration_days": 3,
+          "required_conditions": {
+            "hepatic_status": "normal",
+            "pregnant": false,
+            "breastfeeding": false,
+            "renal_status": "normal"
+          },
+          "maximum_age": 59
+        }
+      ],
+      "provenance": {
+        "publisher": "NLM DailyMed label",
+        "label_updated": "2022-06-07",
+        "retrieved_at": "2026-11-30",
+        "specification": "ALEVE naproxen sodium 220mg",
+        "population": "12岁及以上，所列条件限制的工程样例，未穷尽所有禁忌",
+        "verification": "原始标签事实核对，未经专家审核",
+        "maintenance": "维护者须逐标签核对版本、成分、规格、警告与Directions；冲突不得覆盖",
+        "sections": "Active ingredient; Warnings; Directions; Route of Administration"
+      }
+    }
+  ],
+  "interactions": [
+    {
+      "pair": [
+        "IBUPROFEN 200mg NDC87441-043",
+        "ALEVE naproxen sodium 220mg"
+      ],
+      "status": "warning",
+      "source": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=551535ce-eab0-bb13-e063-6294a90a2070",
+      "detail": "NSAID标签警告同时使用其他NSAID时胃出血风险增加；不是静脉配伍稳定性记录。"
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+      - name: 设置 Python 3.13
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: 安装开发依赖
+        run: python -m pip install -e ".[dev]"
+      - name: Ruff 检查
+        run: ruff check src scripts test
+      - name: 离线单元测试
+        run: pytest -m "not integration"

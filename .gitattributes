@@ -1,0 +1,5 @@
+# 保留该官网原始页面的字节，避免换行转换导致来源证据哈希变化。
+data/eval/docs_v2/originals/chinagp_2019_low_back_pathway.landing.html -text
+data/eval/docs_v2/originals/*.source.json -text
+data/eval/docs_v2/originals/*.source.html -text
+data/eval/docs_v2/originals/*.landing.html -text

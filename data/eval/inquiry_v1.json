@@ -1,0 +1,13 @@
+{
+  "version": "inquiry-2026-11-30-v1",
+  "source": "人工编写的虚构工程回归场景，配合离线图谱和确定性模型替身",
+  "limitations": "用于状态图、急症与科室路由回归，不衡量临床准确性或真实模型表现",
+  "cases": [
+    {"id":"i01","messages":["呼吸困难"],"route":"emergency"},
+    {"id":"i02","messages":["不太舒服","胸口剧痛"],"route":"emergency"},
+    {"id":"i03","messages":["不太舒服"],"route":"clarify"},
+    {"id":"i04","messages":["发热、头痛","流涕和咽痛","没有"],"route":"conclude","department":"呼吸内科"},
+    {"id":"i05","messages":["腹痛、腹泻、发热","恶心"],"route":"conclude","department":"消化内科"},
+    {"id":"i06","messages":["退出问诊"],"route":"end"}
+  ]
+}

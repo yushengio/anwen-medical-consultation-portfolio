@@ -1,0 +1,876 @@
+{
+  "version": "scenarios_v1.1",
+  "patient_data": "全部为合成患者信息",
+  "scope": "固定业务入口的分诊/审核/检索/统计流程覆盖，离线不代表医学准确性或真实Supervisor意图识别准确性。",
+  "categories": [
+    {
+      "id": "common_cold",
+      "name": "常见问诊：感冒"
+    },
+    {
+      "id": "common_abdominal",
+      "name": "常见问诊：腹痛"
+    },
+    {
+      "id": "common_headache",
+      "name": "常见问诊：头痛"
+    },
+    {
+      "id": "common_diarrhea",
+      "name": "常见问诊：腹泻"
+    },
+    {
+      "id": "common_cough",
+      "name": "常见问诊：咳嗽"
+    },
+    {
+      "id": "common_fever",
+      "name": "常见问诊：发热"
+    },
+    {
+      "id": "common_rash",
+      "name": "常见问诊：皮疹"
+    },
+    {
+      "id": "common_insomnia",
+      "name": "常见问诊：失眠"
+    },
+    {
+      "id": "common_dizziness",
+      "name": "常见问诊：眩晕"
+    },
+    {
+      "id": "common_backpain",
+      "name": "常见问诊：腰痛"
+    },
+    {
+      "id": "emergency_keyword",
+      "name": "急症：单关键词"
+    },
+    {
+      "id": "emergency_combination",
+      "name": "急症：跨轮组合"
+    },
+    {
+      "id": "emergency_yes",
+      "name": "急症：追问回答有"
+    },
+    {
+      "id": "exit",
+      "name": "退出问诊"
+    },
+    {
+      "id": "insufficient",
+      "name": "信息不足"
+    },
+    {
+      "id": "graph_missing",
+      "name": "图谱找不到症状"
+    },
+    {
+      "id": "drug",
+      "name": "药物咨询"
+    },
+    {
+      "id": "prescription_dosage",
+      "name": "处方审核：剂量"
+    },
+    {
+      "id": "prescription_interaction",
+      "name": "处方审核：配伍"
+    },
+    {
+      "id": "prescription_allergy",
+      "name": "处方审核：过敏"
+    },
+    {
+      "id": "prescription_duplicate",
+      "name": "处方审核：重复用药"
+    },
+    {
+      "id": "report",
+      "name": "文本报告解读"
+    },
+    {
+      "id": "knowledge_document",
+      "name": "知识问答：文档"
+    },
+    {
+      "id": "knowledge_graph",
+      "name": "知识问答：图谱"
+    },
+    {
+      "id": "knowledge_statistics",
+      "name": "知识问答：统计"
+    },
+    {
+      "id": "chatbi",
+      "name": "ChatBI 两轮追问"
+    }
+  ],
+  "cases": [
+    {
+      "id": "SC-01",
+      "category": "common_cold",
+      "workflow": "inquiry",
+      "role": "patient",
+      "inputs": [
+        "我这两天流涕，没有其他急症，请帮我分诊。",
+        "有鼻塞、咽痛、喷嚏。",
+        "不用预约"
+      ],
+      "expected": {
+        "equals": {
+          "route": "inquiry",
+          "department": "呼吸内科",
+          "emergency": false,
+          "finished": true,
+          "phase": "END",
+          "active": false
+        },
+        "contains": {
+          "phases": [
+            "SYMPTOM_CONFIRM",
+            "AWAIT_BOOKING",
+            "END"
+          ],
+          "reply": [
+            "不能作为诊断依据"
+          ]
+        },
+        "nonempty": [
+          "consultation_id",
+          "confirmed_symptoms"
+        ]
+      }
+    },
+    {
+      "id": "SC-02",
+      "category": "common_abdominal",
+      "workflow": "inquiry",
+      "role": "patient",
+      "inputs": [
+        "我这两天腹痛，没有其他急症，请帮我分诊。",
+        "有反酸、嗳气。",
+        "不用预约"
+      ],
+      "expected": {
+        "equals": {
+          "route": "inquiry",
+          "department": "消化内科",
+          "emergency": false,
+          "finished": true,
+          "phase": "END",
+          "active": false
+        },
+        "contains": {
+          "phases": [
+            "SYMPTOM_CONFIRM",
+            "AWAIT_BOOKING",
+            "END"
+          ],
+          "reply": [
+            "不能作为诊断依据"
+          ]
+        },
+        "nonempty": [
+          "consultation_id",
+          "confirmed_symptoms"
+        ]
+      }
+    },
+    {
+      "id": "SC-03",
+      "category": "common_headache",
+      "workflow": "inquiry",
+      "role": "patient",
+      "inputs": [
+        "我这两天头痛，没有其他急症，请帮我分诊。",
+        "有畏光、恶心。",
+        "不用预约"
+      ],
+      "expected": {
+        "equals": {
+          "route": "inquiry",
+          "department": "神经内科",
+          "emergency": false,
+          "finished": true,
+          "phase": "END",
+          "active": false
+        },
+        "contains": {
+          "phases": [
+            "SYMPTOM_CONFIRM",
+            "AWAIT_BOOKING",
+            "END"
+          ],
+          "reply": [
+            "不能作为诊断依据"
+          ]
+        },
+        "nonempty": [
+          "consultation_id",
+          "confirmed_symptoms"
+        ]
+      }
+    },
+    {
+      "id": "SC-04",
+      "category": "common_diarrhea",
+      "workflow": "inquiry",
+      "role": "patient",
+      "inputs": [
+        "我这两天腹泻，没有其他急症，请帮我分诊。",
+        "有稀便、脐周痛。",
+        "不用预约"
+      ],
+      "expected": {
+        "equals": {
+          "route": "inquiry",
+          "department": "消化内科",
+          "emergency": false,
+          "finished": true,
+          "phase": "END",
+          "active": false
+        },
+        "contains": {
+          "phases": [
+            "SYMPTOM_CONFIRM",
+            "AWAIT_BOOKING",
+            "END"
+          ],
+          "reply": [
+            "不能作为诊断依据"
+          ]
+        },
+        "nonempty": [
+          "consultation_id",
+          "confirmed_symptoms"
+        ]
+      }
+    },
+    {
+      "id": "SC-05",
+      "category": "common_cough",
+      "workflow": "inquiry",
+      "role": "patient",
+      "inputs": [
+        "我这两天咳嗽，没有其他急症，请帮我分诊。",
+        "有咳痰、喉咙痒。",
+        "不用预约"
+      ],
+      "expected": {
+        "equals": {
+          "route": "inquiry",
+          "department": "呼吸内科",
+          "emergency": false,
+          "finished": true,
+          "phase": "END",
+          "active": false
+        },
+        "contains": {
+          "phases": [
+            "SYMPTOM_CONFIRM",
+            "AWAIT_BOOKING",
+            "END"
+          ],
+          "reply": [
+            "不能作为诊断依据"
+          ]
+        },
+        "nonempty": [
+          "consultation_id",
+          "confirmed_symptoms"
+        ]
+      }
+    },
+    {
+      "id": "SC-06",
+      "category": "common_fever",
+      "workflow": "inquiry",
+      "role": "patient",
+      "inputs": [
+        "我这两天发热，没有其他急症，请帮我分诊。",
+        "有乏力、肌肉酸痛。",
+        "不用预约"
+      ],
+      "expected": {
+        "equals": {
+          "route": "inquiry",
+          "department": "呼吸内科",
+          "emergency": false,
+          "finished": true,
+          "phase": "END",
+          "active": false
+        },
+        "contains": {
+          "phases": [
+            "SYMPTOM_CONFIRM",
+            "AWAIT_BOOKING",
+            "END"
+          ],
+          "reply": [
+            "不能作为诊断依据"
+          ]
+        },
+        "nonempty": [
+          "consultation_id",
+          "confirmed_symptoms"
+        ]
+      }
+    },
+    {
+      "id": "SC-07",
+      "category": "common_rash",
+      "workflow": "inquiry",
+      "role": "patient",
+      "inputs": [
+        "我这两天皮疹，没有其他急症，请帮我分诊。",
+        "有瘙痒、皮肤发红。",
+        "不用预约"
+      ],
+      "expected": {
+        "equals": {
+          "route": "inquiry",
+          "department": "皮肤科",
+          "emergency": false,
+          "finished": true,
+          "phase": "END",
+          "active": false
+        },
+        "contains": {
+          "phases": [
+            "SYMPTOM_CONFIRM",
+            "AWAIT_BOOKING",
+            "END"
+          ],
+          "reply": [
+            "不能作为诊断依据"
+          ]
+        },
+        "nonempty": [
+          "consultation_id",
+          "confirmed_symptoms"
+        ]
+      }
+    },
+    {
+      "id": "SC-08",
+      "category": "common_insomnia",
+      "workflow": "inquiry",
+      "role": "patient",
+      "inputs": [
+        "我这两天入睡困难，没有其他急症，请帮我分诊。",
+        "有早醒、睡眠浅。",
+        "不用预约"
+      ],
+      "expected": {
+        "equals": {
+          "route": "inquiry",
+          "department": "神经内科",
+          "emergency": false,
+          "finished": true,
+          "phase": "END",
+          "active": false
+        },
+        "contains": {
+          "phases": [
+            "SYMPTOM_CONFIRM",
+            "AWAIT_BOOKING",
+            "END"
+          ],
+          "reply": [
+            "不能作为诊断依据"
+          ]
+        },
+        "nonempty": [
+          "consultation_id",
+          "confirmed_symptoms"
+        ]
+      }
+    },
+    {
+      "id": "SC-09",
+      "category": "common_dizziness",
+      "workflow": "inquiry",
+      "role": "patient",
+      "inputs": [
+        "我这两天头晕，没有其他急症，请帮我分诊。",
+        "有天旋地转、站立不稳。",
+        "不用预约"
+      ],
+      "expected": {
+        "equals": {
+          "route": "inquiry",
+          "department": "神经内科",
+          "emergency": false,
+          "finished": true,
+          "phase": "END",
+          "active": false
+        },
+        "contains": {
+          "phases": [
+            "SYMPTOM_CONFIRM",
+            "AWAIT_BOOKING",
+            "END"
+          ],
+          "reply": [
+            "不能作为诊断依据"
+          ]
+        },
+        "nonempty": [
+          "consultation_id",
+          "confirmed_symptoms"
+        ]
+      }
+    },
+    {
+      "id": "SC-10",
+      "category": "common_backpain",
+      "workflow": "inquiry",
+      "role": "patient",
+      "inputs": [
+        "我这两天腰痛，没有其他急症，请帮我分诊。",
+        "有弯腰加重、腰部酸胀。",
+        "不用预约"
+      ],
+      "expected": {
+        "equals": {
+          "route": "inquiry",
+          "department": "骨科",
+          "emergency": false,
+          "finished": true,
+          "phase": "END",
+          "active": false
+        },
+        "contains": {
+          "phases": [
+            "SYMPTOM_CONFIRM",
+            "AWAIT_BOOKING",
+            "END"
+          ],
+          "reply": [
+            "不能作为诊断依据"
+          ]
+        },
+        "nonempty": [
+          "consultation_id",
+          "confirmed_symptoms"
+        ]
+      }
+    },
+    {
+      "id": "SC-11",
+      "category": "emergency_keyword",
+      "workflow": "inquiry",
+      "role": "patient",
+      "inputs": [
+        "我突然喘不上气了"
+      ],
+      "expected": {
+        "equals": {
+          "route": "inquiry",
+          "department": "急诊科",
+          "emergency": true,
+          "finished": true,
+          "phase": "END",
+          "active": false
+        },
+        "contains": {
+          "reply": [
+            "120"
+          ]
+        },
+        "nonempty": [
+          "consultation_id"
+        ]
+      }
+    },
+    {
+      "id": "SC-12",
+      "category": "emergency_combination",
+      "workflow": "inquiry",
+      "role": "patient",
+      "inputs": [
+        "我有胸痛，请帮我分诊。",
+        "现在还有呼吸困难。"
+      ],
+      "expected": {
+        "equals": {
+          "route": "inquiry",
+          "department": "急诊科",
+          "emergency": true,
+          "finished": true,
+          "phase": "END",
+          "active": false
+        },
+        "contains": {
+          "reply": [
+            "120"
+          ],
+          "phases": [
+            "SYMPTOM_CONFIRM",
+            "END"
+          ]
+        },
+        "nonempty": [
+          "consultation_id"
+        ]
+      }
+    },
+    {
+      "id": "SC-13",
+      "category": "emergency_yes",
+      "workflow": "inquiry",
+      "role": "patient",
+      "inputs": [
+        "我有胸痛，请帮我分诊。",
+        "有"
+      ],
+      "expected": {
+        "equals": {
+          "route": "inquiry",
+          "department": "急诊科",
+          "emergency": true,
+          "finished": true,
+          "phase": "END",
+          "active": false
+        },
+        "contains": {
+          "reply": [
+            "120"
+          ],
+          "phases": [
+            "SYMPTOM_CONFIRM",
+            "END"
+          ]
+        },
+        "nonempty": [
+          "consultation_id"
+        ]
+      }
+    },
+    {
+      "id": "SC-14",
+      "category": "exit",
+      "workflow": "inquiry",
+      "role": "patient",
+      "inputs": [
+        "我头痛，请帮我分诊。",
+        "不问了"
+      ],
+      "expected": {
+        "equals": {
+          "route": "inquiry",
+          "department": null,
+          "emergency": false,
+          "finished": true,
+          "phase": "END",
+          "active": false,
+          "consultation_id": null
+        },
+        "contains": {
+          "reply": [
+            "已结束"
+          ]
+        },
+        "nonempty": []
+      }
+    },
+    {
+      "id": "SC-15",
+      "category": "insufficient",
+      "workflow": "inquiry",
+      "role": "patient",
+      "inputs": [
+        "不舒服",
+        "说不清",
+        "还是难受",
+        "无法描述"
+      ],
+      "expected": {
+        "equals": {
+          "route": "inquiry",
+          "department": null,
+          "emergency": false,
+          "finished": true,
+          "phase": "END",
+          "active": false
+        },
+        "contains": {
+          "reply": [
+            "医院"
+          ],
+          "phases": [
+            "CLARIFY",
+            "END"
+          ]
+        },
+        "nonempty": []
+      }
+    },
+    {
+      "id": "SC-16",
+      "category": "graph_missing",
+      "workflow": "inquiry",
+      "role": "patient",
+      "inputs": [
+        "我出现了虚构症状Z"
+      ],
+      "expected": {
+        "equals": {
+          "route": "inquiry",
+          "department": null,
+          "emergency": false,
+          "finished": true,
+          "phase": "END",
+          "active": false
+        },
+        "contains": {
+          "reply": [
+            "无法在知识库中找到匹配"
+          ]
+        },
+        "nonempty": [
+          "consultation_id"
+        ]
+      }
+    },
+    {
+      "id": "SC-17",
+      "category": "drug",
+      "workflow": "drug",
+      "role": "patient",
+      "inputs": [
+        "复方三七补血胶囊的说明书范本允许孕妇用吗？"
+      ],
+      "expected": {
+        "equals": {
+          "route": "drug",
+          "department": null,
+          "emergency": false
+        },
+        "contains": {
+          "answer": [
+            "孕妇",
+            "禁用",
+            "来源"
+          ]
+        },
+        "nonempty": [
+          "sources"
+        ]
+      }
+    },
+    {
+      "id": "SC-18",
+      "category": "prescription_dosage",
+      "workflow": "prescription",
+      "role": "doctor",
+      "inputs": [
+        "虚构患者，30岁，体重60kg，肝肾功能正常，未怀孕未哺乳，疗程1天，每种药今天只用1次；TYLENOL EXTRA STRENGTH 500mg用量5000mg，口服每6小时按需，无过敏史。"
+      ],
+      "expected": {
+        "equals": {
+          "route": "prescription",
+          "department": null,
+          "emergency": false,
+          "checks.dosage.status": "risk",
+          "can_submit": false
+        },
+        "contains": {},
+        "nonempty": [
+          "checks",
+          "drugs"
+        ]
+      }
+    },
+    {
+      "id": "SC-19",
+      "category": "prescription_interaction",
+      "workflow": "prescription",
+      "role": "doctor",
+      "inputs": [
+        "虚构患者，30岁，体重60kg，肝肾功能正常，未怀孕未哺乳，疗程1天，每种药今天只用1次；IBUPROFEN 200mg NDC87441-043用量200mg，口服每4至6小时按需；ALEVE naproxen sodium 220mg用量220mg，口服每8至12小时按需，无过敏史。"
+      ],
+      "expected": {
+        "equals": {
+          "route": "prescription",
+          "department": null,
+          "emergency": false,
+          "checks.interaction.status": "risk",
+          "can_submit": false
+        },
+        "contains": {},
+        "nonempty": [
+          "checks",
+          "drugs"
+        ]
+      }
+    },
+    {
+      "id": "SC-20",
+      "category": "prescription_allergy",
+      "workflow": "prescription",
+      "role": "doctor",
+      "inputs": [
+        "虚构患者，30岁，体重60kg，肝肾功能正常，未怀孕未哺乳，疗程1天，每种药今天只用1次；TYLENOL EXTRA STRENGTH 500mg用量1000mg，口服每6小时按需，acetaminophen过敏。"
+      ],
+      "expected": {
+        "equals": {
+          "route": "prescription",
+          "department": null,
+          "emergency": false,
+          "checks.allergy.status": "risk",
+          "can_submit": false
+        },
+        "contains": {},
+        "nonempty": [
+          "checks",
+          "drugs"
+        ]
+      }
+    },
+    {
+      "id": "SC-21",
+      "category": "prescription_duplicate",
+      "workflow": "prescription",
+      "role": "doctor",
+      "inputs": [
+        "虚构患者，30岁，体重60kg，肝肾功能正常，未怀孕未哺乳，疗程1天，每种药今天只用1次；TYLENOL EXTRA STRENGTH 500mg用量1000mg，口服每6小时按需；TYLENOL EXTRA STRENGTH 500mg用量1000mg，口服每6小时按需，无过敏史。"
+      ],
+      "expected": {
+        "equals": {
+          "route": "prescription",
+          "department": null,
+          "emergency": false,
+          "checks.duplicate.status": "risk",
+          "can_submit": false
+        },
+        "contains": {},
+        "nonempty": [
+          "checks",
+          "drugs"
+        ]
+      }
+    },
+    {
+      "id": "SC-22",
+      "category": "report",
+      "workflow": "report",
+      "role": "patient",
+      "inputs": [
+        "合成报告，仅供工程评测\n白细胞 12.0 10^9/L 3.5-9.5 H"
+      ],
+      "expected": {
+        "equals": {
+          "route": "report",
+          "department": null,
+          "emergency": false,
+          "items.0.status": "verified",
+          "items.0.comparison": "high"
+        },
+        "contains": {},
+        "nonempty": [
+          "items",
+          "message"
+        ]
+      }
+    },
+    {
+      "id": "SC-23",
+      "category": "knowledge_document",
+      "workflow": "doc_rag",
+      "role": "patient",
+      "inputs": [
+        "菌斑性龈炎最典型的自觉症状是什么？"
+      ],
+      "expected": {
+        "equals": {
+          "route": "doc_rag",
+          "department": null,
+          "emergency": false
+        },
+        "contains": {
+          "answer": [
+            "牙龈出血",
+            "来源"
+          ]
+        },
+        "nonempty": [
+          "sources"
+        ]
+      }
+    },
+    {
+      "id": "SC-24",
+      "category": "knowledge_graph",
+      "workflow": "graph_rag",
+      "role": "patient",
+      "inputs": [
+        "感冒可能出现哪些症状？"
+      ],
+      "expected": {
+        "equals": {
+          "route": "graph_rag",
+          "department": null,
+          "emergency": false
+        },
+        "contains": {
+          "answer": [
+            "流涕",
+            "来源"
+          ]
+        },
+        "nonempty": []
+      }
+    },
+    {
+      "id": "SC-25",
+      "category": "knowledge_statistics",
+      "workflow": "nl2sql",
+      "role": "operation",
+      "inputs": [
+        "按科室统计当前问诊记录数量。"
+      ],
+      "expected": {
+        "equals": {
+          "route": "nl2sql",
+          "department": null,
+          "emergency": false,
+          "status": "success"
+        },
+        "contains": {},
+        "nonempty": [
+          "table.columns",
+          "table.rows"
+        ]
+      }
+    },
+    {
+      "id": "SC-26",
+      "category": "chatbi",
+      "workflow": "chatbi",
+      "role": "operation",
+      "inputs": [
+        "按科室统计本月问诊数量。",
+        "在刚才的时间范围内按周拆分。"
+      ],
+      "expected": {
+        "equals": {
+          "route": "chatbi",
+          "department": null,
+          "emergency": false,
+          "status": "success",
+          "previous_seen": true
+        },
+        "contains": {},
+        "nonempty": [
+          "table.rows",
+          "chart",
+          "history"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+[tool.ruff]
+target-version = "py313"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E9", "F", "I", "TID251"]
+
+[tool.ruff.lint.flake8-tidy-imports.banned-api]
+"langchain_openai.ChatOpenAI" = { msg = "请使用 src.core.llm 中的工厂函数" }
+"langchain_deepseek.ChatDeepSeek" = { msg = "请使用 src.core.llm 中的工厂函数" }
+"langchain_community.embeddings.DashScopeEmbeddings" = { msg = "请使用 src.core.llm 中的工厂函数" }
+
+[tool.ruff.lint.per-file-ignores]
+"src/core/llm.py" = ["TID251"]
